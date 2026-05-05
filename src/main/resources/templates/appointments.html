@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Citas - Unidos por Los Animales</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav>
+    <a th:href="@{/web/dashboard}">🐾 Unidos por Los Animales</a>
+    <a th:href="@{/web/patients}">Pacientes</a>
+    <a th:href="@{/web/appointments}">Citas</a>
+    <a th:href="@{/web/cares}">Servicios</a>
+    <a th:href="@{/web/medications}">Medicamentos</a>
+    <a th:href="@{/web/invoices}">Facturas</a>
+    <a th:href="@{/web/logout}" class="logout">Cerrar sesión</a>
+</nav>
+<div class="container">
+    <h1>Citas</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Fecha</th>
+                <th>Hora</th>
+                <th>Motivo</th>
+                <th>Veterinario</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="appointment : ${appointments}">
+                <td th:text="${appointment.id}"></td>
+                <td th:text="${appointment.date}"></td>
+                <td th:text="${appointment.time}"></td>
+                <td th:text="${appointment.reason}"></td>
+                <td th:text="${appointment.veterinarian}"></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Facturas - Unidos por Los Animales</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav>
+    <a th:href="@{/web/dashboard}">🐾 Unidos por Los Animales</a>
+    <a th:href="@{/web/patients}">Pacientes</a>
+    <a th:href="@{/web/appointments}">Citas</a>
+    <a th:href="@{/web/cares}">Servicios</a>
+    <a th:href="@{/web/medications}">Medicamentos</a>
+    <a th:href="@{/web/invoices}">Facturas</a>
+    <a th:href="@{/web/logout}" class="logout">Cerrar sesión</a>
+</nav>
+<div class="container">
+    <h1>Facturas</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Paciente</th>
+                <th>Fecha</th>
+                <th>Hora</th>
+                <th>Cargos adicionales</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="invoice : ${invoices}">
+                <td th:text="${invoice.id}"></td>
+                <td th:text="${invoice.patientName}"></td>
+                <td th:text="${invoice.date}"></td>
+                <td th:text="${invoice.time}"></td>
+                <td th:text="${invoice.additionalCharges}"></td>
+                <td th:text="${invoice.totalCost}"></td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

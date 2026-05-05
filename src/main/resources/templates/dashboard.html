@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - Unidos por Los Animales</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<nav>
+    <a th:href="@{/web/dashboard}">🐾 Unidos por Los Animales</a>
+    <a th:href="@{/web/patients}">Pacientes</a>
+    <a th:href="@{/web/appointments}">Citas</a>
+    <a th:href="@{/web/cares}">Servicios</a>
+    <a th:href="@{/web/medications}">Medicamentos</a>
+    <a th:href="@{/web/invoices}">Facturas</a>
+    <a th:href="@{/web/logout}" class="logout">Cerrar sesión</a>
+</nav>
+<div class="container">
+    <h1>Bienvenido</h1>
+    <div class="cards">
+        <a th:href="@{/web/patients}" class="card">
+            <span>🐶</span> Pacientes
+        </a>
+        <a th:href="@{/web/appointments}" class="card">
+            <span>📅</span> Citas
+        </a>
+        <a th:href="@{/web/cares}" class="card">
+            <span>💊</span> Servicios
+        </a>
+        <a th:href="@{/web/medications}" class="card">
+            <span>🧴</span> Medicamentos
+        </a>
+        <a th:href="@{/web/invoices}" class="card">
+            <span>🧾</span> Facturas
+        </a>
+    </div>
+</div>
+</body>
+</html>

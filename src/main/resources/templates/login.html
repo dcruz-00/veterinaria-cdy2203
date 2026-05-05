@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - Unidos por Los Animales</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="login-wrapper">
+    <div class="login-box">
+        <h1>🐾 Unidos por Los Animales</h1>
+        <p th:if="${param.error}" class="error-msg">Usuario o contraseña incorrectos.</p>
+        <p th:if="${param.logout}" class="error-msg">Sesión cerrada correctamente.</p>
+        <form th:action="@{/web/login}" method="post">
+            <input type="text" name="username" placeholder="Usuario" required/>
+            <input type="password" name="password" placeholder="Contraseña" required/>
+            <button type="submit">Ingresar</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>
